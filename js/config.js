@@ -18,7 +18,8 @@ window.LEVIEUX_CONFIG = {
   mapaEmbed: "https://maps.google.com/maps?q=18.3456298,-103.5093843&z=15&output=embed",
   redes: {
     tiktok: "https://www.tiktok.com/@el.bar.del.viejo",
-    instagram: "https://www.instagram.com/le_vieuxbar/"
+    instagram: "https://www.instagram.com/le_vieuxbar/",
+    facebook: "https://www.facebook.com/groups/3836983093026535/"
     // OJO: no enlazar cabanasfarodebucerias.com, el dominio ya no es del negocio.
   },
 
