@@ -81,7 +81,7 @@ h1, h2, p { margin: 0; }
 .flecha:active { transform: rotate(0deg) translateX(14px) scale(.97); }
 
 @media (min-width: 1000px) {
-  :root { --poste-ancho: 190px; }
+  :root { --poste-ancho: 216px; }
   .poste { left: 18px; top: 16px; bottom: 16px; width: 172px; }
   .poste-cima { position: relative; z-index: 2; display: block; width: 74px; margin-left: 2px; }
   .poste-cima img { width: 74px; height: 74px; }
@@ -197,8 +197,8 @@ main > section:nth-of-type(6) { z-index: 14; }
 .hero .btn-linea { color: var(--crema); }
 /* celular: foto arriba (se ve completa la escena del muelle), texto abajo */
 @media (max-width: 819.98px) {
-  .hero-foto { height: min(58svh, 520px); }
-  .hero-foto > img { position: absolute; inset: 0; object-position: 55% 80%; }
+  .hero-foto { height: min(48svh, 440px); }
+  .hero-foto > img { position: absolute; inset: 0; object-position: 15% 82%; }
   .hero-foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, transparent, var(--tinta)); }
   .hero-texto { margin-top: -26px; padding-top: 0; }
 }
@@ -206,7 +206,7 @@ main > section:nth-of-type(6) { z-index: 14; }
 @media (min-width: 820px) {
   .hero { display: grid; grid-template-columns: 1.1fr .9fr; min-height: min(100vh, 900px); }
   .hero-foto { order: 2; }
-  .hero-foto > img { position: absolute; inset: 0; }
+  .hero-foto > img { position: absolute; inset: 0; object-position: 20% 60%; }
   .hero-texto { align-self: center; padding: 90px clamp(24px, 4vw, 64px) calc(var(--punta) + 70px); }
   .letrero { left: -40px; top: 10px; }
 }
@@ -262,6 +262,61 @@ main > section:nth-of-type(6) { z-index: 14; }
 .bar-platos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
 .bar-platos p { grid-column: 1 / -1; font-weight: 600; }
 .sec-noche .btn { margin-top: 1.2em; }
+
+/* galería: las fotos que mandó el negocio */
+.bar-galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: clamp(36px, 6vw, 72px); }
+.bar-foto { position: relative; display: block; aspect-ratio: 3 / 4; }
+.bar-foto.ancha { grid-column: span 2; aspect-ratio: 4 / 3; }
+.bar-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+@media (hover: hover) { .bar-foto img { transition: filter .3s; } .bar-foto:hover img { filter: brightness(1.12); } }
+@media (min-width: 820px) { .bar-galeria { grid-template-columns: repeat(4, 1fr); gap: 14px; } .bar-foto.ancha { aspect-ratio: auto; } }
+/* la flecha va arriba para no tapar caras */
+.bar-foto:last-child .flechita { bottom: auto; top: 14px; }
+.visor { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(20,10,7,.96); }
+.visor img { width: 100%; height: 100%; object-fit: contain; }
+.visor button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--crema); color: var(--tinta); font: 700 1.5rem/1 var(--texto); cursor: pointer; }
+.visor-cerrar { top: 14px; right: 14px; } .visor-antes { left: 14px; bottom: 22px; } .visor-sigue { right: 14px; bottom: 22px; }
+
+/* ================= RESTAURANTE ================= */
+main > section:nth-of-type(7) { z-index: 13; }
+#restaurante .tabla { --pa: 17px; --co: 9px; --t1: 2px; --t2: 4px; transform: rotate(2deg); }
+.rest-texto { max-width: 60ch; }
+#restaurante .btn { margin-top: 1.4em; }
+#actividades .bar-galeria { grid-auto-flow: dense; }
+#restaurante .bar-galeria { margin-top: clamp(28px, 4vw, 48px); }
+@media (min-width: 820px) { .rest-galeria { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 999.98px) { .poste.abierto .flecha:nth-of-type(7) { transition-delay: 0s; } }
+
+/* ================= CAMPING ================= */
+.sec-monte { background: #22371d; color: #f3f6e6; }
+main > section:nth-of-type(8) { z-index: 12; }
+#camping .tabla { --pa: 23px; --co: 5px; --t1: 4px; transform: rotate(-2deg); }
+#camping .btn { margin-top: 1.4em; }
+#camping .bar-galeria, #cabanas .bar-galeria { margin-top: clamp(28px, 4vw, 48px); grid-auto-flow: dense; }
+@media (max-width: 819.98px) { .bar-foto.ancha-movil { grid-column: span 2; aspect-ratio: 4 / 3; } }
+@media (min-width: 820px) { .bar-foto.ancha-pc { grid-column: span 2; aspect-ratio: auto; } .bar-foto.ancha-pc img { object-position: 50% 68%; } }
+@media (max-width: 999.98px) { .poste.abierto .flecha:nth-of-type(8) { transition-delay: 0s; } }
+
+/* Ver más fotos: cada galería empieza con 3 */
+.bar-galeria.corta .bar-foto:nth-child(n+4) { display: none; }
+@media (min-width: 820px) { .bar-galeria.corta { grid-template-columns: repeat(4, 1fr); } #camping .bar-galeria.corta { grid-template-columns: repeat(3, 1fr); } }
+.sec .ver-mas { display: flex; margin: 18px auto 0; min-width: 230px; color: inherit; }
+
+/* ================= ACTIVIDADES ================= */
+main > section:nth-of-type(9) { z-index: 11; }
+#actividades .tabla { --pa: 19px; --co: 7px; --t2: 3px; transform: rotate(-1.5deg); }
+#actividades .btn { margin-top: 1.8em; }
+.acts { display: grid; gap: 0 clamp(28px, 4vw, 56px); margin-top: clamp(24px, 4vw, 40px); }
+@media (min-width: 820px) { .acts { grid-template-columns: 1fr 1fr; gap: 34px clamp(28px, 4vw, 56px); } }
+.act summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; cursor: pointer; list-style: none; border-bottom: 2px dashed rgba(255,255,255,.25); }
+.act summary::-webkit-details-marker { display: none; }
+.act summary::after { content: "+"; font: 700 1.7rem/1 var(--texto); padding-right: 6px; }
+.act[open] summary::after { content: "−"; }
+.act h3 { margin: 0; font: 400 1.3rem/1.2 var(--mano); color: #fff; padding-left: .7em; border-left: 8px solid var(--pintura); }
+.act ul { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 9px; }
+.act li { position: relative; padding-left: 1.5em; line-height: 1.4; }
+.act li::before { content: ""; position: absolute; left: 0; top: .32em; width: 15px; height: 11px; background: var(--amarillo); clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 22% 50%); }
+@media (max-width: 999.98px) { .poste.abierto .flecha:nth-of-type(9) { transition-delay: 0s; } }
 
 /* ================= ATARDECER ================= */
 .sec-sol { color: #fff; background: #3a1d14; overflow: hidden; }

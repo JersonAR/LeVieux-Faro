@@ -127,10 +127,13 @@
   var ayudas = {
     cabana: "Te contestamos con las cabañas libres y su precio.",
     dia: "Para los jacuzzis naturales y el bar durante el día.",
-    mesa: "Para apartar mesa en El Bar del Viejo, por ejemplo para el atardecer."
+    camping: "Te contestamos si hay lugar para acampar y cuánto cuesta.",
+    mesa: "En El Bar del Viejo o en el restaurante. Dinos cuál prefieres en «¿Algo más?».",
+    actividades: "Lancha, snorkel, kayak, tortugas y más. Escribe cuáles te interesan en «¿Algo más?»."
   };
-  var nombresTipo = { cabana: "Cabaña", dia: "Pasadía (jacuzzis y bar)", mesa: "Mesa en El Bar del Viejo" };
+  var nombresTipo = { cabana: "Cabaña", dia: "Pasadía (jacuzzis y bar)", camping: "Camping", mesa: "Mesa (bar o restaurante)", actividades: "Actividades" };
   function tipo() { return form.tipo.value; }
+  function conNoches(t) { return t === "cabana" || t === "camping"; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function fechaTxt(iso) { return cap(fmtFecha.format(new Date(aUTC(iso)))); }
   function noches() {
@@ -138,7 +141,7 @@
     return Math.round((aUTC(inSalida.value) - aUTC(inLlegada.value)) / 864e5);
   }
   function ajustarTipo() {
-    var t = tipo(), esCab = t === "cabana";
+    var t = tipo(), esCab = conNoches(t);
     $("[data-campo-salida]").hidden = !esCab;
     $("[data-campo-hora]").hidden = esCab;
     inSalida.required = esCab;
@@ -154,13 +157,13 @@
       if (inSalida.value && inSalida.value < minS) inSalida.value = minS;
     } else inSalida.min = isoDe(aUTC(hoy) + 864e5);
     var n = noches();
-    $("[data-noches]").textContent = tipo() === "cabana" && n > 0 ? n + (n === 1 ? " noche" : " noches") : "";
+    $("[data-noches]").textContent = conNoches(tipo()) && n > 0 ? n + (n === 1 ? " noche" : " noches") : "";
   }
   function mensaje() {
     var t = tipo(), L = [];
     L.push("Hola, Le Vieux 👋 Quiero apartar:");
     L.push("• " + nombresTipo[t]);
-    if (t === "cabana") {
+    if (conNoches(t)) {
       L.push("• Llegada: " + (inLlegada.value ? fechaTxt(inLlegada.value) : "(por elegir)"));
       L.push("• Salida: " + (inSalida.value ? fechaTxt(inSalida.value) : "(por elegir)") + (noches() > 0 ? " (" + noches() + (noches() === 1 ? " noche)" : " noches)") : ""));
     } else {
@@ -174,7 +177,7 @@
     var com = form.comentario.value.trim();
     if (com) L.push("• Comentario: " + com);
     L.push("");
-    L.push(t === "cabana" ? "¿Tienen lugar y cuánto sale?" : "¿Tienen lugar ese día?");
+    L.push(conNoches(t) ? "¿Tienen lugar y cuánto sale?" : t === "actividades" ? "¿Qué hay ese día y cuánto cuesta?" : "¿Tienen lugar ese día?");
     return L.join("\n");
   }
   function vista() { $("[data-vista]").textContent = mensaje(); }
@@ -202,9 +205,9 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = [], malos = [], hoy = hoyMX();
-    if (!inLlegada.value) { err.push(tipo() === "cabana" ? "Elige tu fecha de llegada." : "Elige el día de tu visita."); malos.push(inLlegada); }
+    if (!inLlegada.value) { err.push(conNoches(tipo()) ? "Elige tu fecha de llegada." : "Elige el día de tu visita."); malos.push(inLlegada); }
     else if (inLlegada.value < hoy) { err.push("La fecha ya pasó."); malos.push(inLlegada); }
-    if (tipo() === "cabana") {
+    if (conNoches(tipo())) {
       if (!inSalida.value) { err.push("Elige tu fecha de salida."); malos.push(inSalida); }
       else if (noches() < 1) { err.push("La salida debe ser después de la llegada."); malos.push(inSalida); }
     }
@@ -235,11 +238,66 @@
   var preguntas = {
     albercas: "Hola, Le Vieux 👋 ¿Cómo están los jacuzzis naturales? Quiero ir el día ____. ¿Qué incluye la entrada si voy solo de pasadía?",
     carta: "Hola, Le Vieux 👋 ¿Me pueden mandar la carta del bar y del restaurante con precios?",
+    camping: "Hola, Le Vieux 👋 Quiero preguntar por el camping para el día ____. Somos ___ personas. ¿Hay lugar y cuánto cuesta?",
+    actividades: "Hola, Le Vieux 👋 ¿Qué actividades hay para el día ____ y cuánto cuestan? Nos interesa: ____",
     llegar: "Hola, Le Vieux 👋 ¿Me pueden mandar la ubicación exacta de la nueva entrada?"
   };
   $$("[data-preguntar]").forEach(function (a) {
     a.href = wa(C.whatsapp, preguntas[a.dataset.preguntar]); a.target = "_blank"; a.rel = "noopener";
   });
+
+  /* ================= Galerías (bar y restaurante): toca una foto para verla grande ================= */
+  var todas = $$("[data-galeria] a"), fotosBar = todas;
+  if (todas.length && window.HTMLDialogElement) {
+    var visor = document.createElement("dialog"), actual = 0;
+    visor.className = "visor"; visor.setAttribute("aria-label", "Fotos de Le Vieux");
+    visor.innerHTML = '<img alt=""><button type="button" class="visor-antes" aria-label="Foto anterior">‹</button><button type="button" class="visor-sigue" aria-label="Foto siguiente">›</button><button type="button" class="visor-cerrar" aria-label="Cerrar">×</button>';
+    document.body.appendChild(visor);
+    var verFoto = function (i) {
+      actual = (i + fotosBar.length) % fotosBar.length;
+      var im = $("img", visor); im.src = fotosBar[actual].href; im.alt = $("img", fotosBar[actual]).alt;
+    };
+    todas.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        fotosBar = $$("a", a.closest("[data-galeria]")); // solo las fotos de esa sección
+        verFoto(fotosBar.indexOf(a)); visor.showModal();
+      });
+    });
+    $(".visor-antes", visor).addEventListener("click", function () { verFoto(actual - 1); });
+    $(".visor-sigue", visor).addEventListener("click", function () { verFoto(actual + 1); });
+    $(".visor-cerrar", visor).addEventListener("click", function () { visor.close(); });
+    visor.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") verFoto(actual - 1);
+      if (e.key === "ArrowRight") verFoto(actual + 1);
+    });
+  }
+
+  /* ================= Ver más fotos: cada galería empieza con 3 ================= */
+  $$("[data-galeria]").forEach(function (g, i) {
+    var total = g.children.length, resto = total - 3;
+    if (resto < 1) return;
+    g.id = g.id || "galeria-" + (i + 1);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-linea ver-mas"; b.setAttribute("aria-controls", g.id);
+    var poner = function (corta) {
+      g.classList.toggle("corta", corta);
+      b.textContent = corta ? "Ver " + resto + " fotos más" : "Ver menos fotos";
+      b.setAttribute("aria-expanded", corta ? "false" : "true");
+    };
+    poner(true);
+    b.addEventListener("click", function () {
+      var cerrar = !g.classList.contains("corta");
+      poner(cerrar);
+      if (cerrar) g.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    g.parentNode.insertBefore(b, g.nextSibling);
+  });
+
+  /* ================= Actividades: en celular solo el primer grupo abierto ================= */
+  if (window.matchMedia("(max-width: 819.98px)").matches) {
+    $$("[data-acts] details").forEach(function (d, i) { if (i) d.open = false; });
+  }
 
   /* ================= Cómo llegar ================= */
   var copiar = $("[data-copiar]");
@@ -256,12 +314,12 @@
 
   /* ================= Vendedor (Jerson) ================= */
   var V = C.vendedor;
-  if (V && V.mostrar) {
+  if (V && (V.mostrar || V.credito)) {
     var url = V.webUrl || location.href.split("#")[0];
-    var msgV = "Hola " + V.nombre + ", vi la web de Le Vieux (" + url + ") y me interesa tenerla para mi negocio.";
+    var msgV = "Hola " + V.nombre + ", vi la web de Le Vieux (" + url + ") y " + (V.mostrar ? "me interesa tenerla" : "quiero una") + " para mi negocio.";
     $$("[data-dueno], [data-dueno-flotante]").forEach(function (a) { a.href = wa(V.whatsapp, msgV); });
     var flot = $("[data-dueno-flotante]");
-    flot.hidden = false; $("[data-credito]").hidden = false;
+    flot.hidden = !V.mostrar; $("[data-credito]").hidden = false;
     window.addEventListener("scroll", function () {
       flot.classList.toggle("ve", window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 600);
     }, { passive: true });

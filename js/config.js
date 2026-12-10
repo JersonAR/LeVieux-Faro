@@ -1,9 +1,7 @@
 /* Eco Cabañas Le Vieux · datos que se editan a mano. Fuentes y dudas en ../investigacion.md */
 window.LEVIEUX_CONFIG = {
-  // Número que recibe las reservas. POR AHORA es el de Jerson (para probar), como en las demás webs.
-  // El número del negocio, publicado en la bio de TikTok y en sus videos, es 313 150 5104 (México, +52).
-  // Cuando el dueño contrate: whatsapp: "523131505104"
-  whatsapp: "51906080756",
+  // Número del negocio que recibe las reservas (cliente desde el 2026-12-10). Formato wa.me de México: 52 + 10 dígitos.
+  whatsapp: "523131505104",
   telefono: null, // ej. "313 150 5104": solo se muestra cuando esté confirmado
   demo: false, // true = arma el mensaje pero no abre WhatsApp
 
@@ -32,5 +30,6 @@ window.LEVIEUX_CONFIG = {
   // Las fotos de albercas, bar y atardecer vienen del Instagram oficial (scripts/preparar_fotos.py).
   fotos: { cabanas: null },
 
-  vendedor: { nombre: "Jerson", whatsapp: "51906080756", plan: "$35.90 al mes", webUrl: "https://levieux.roxanjer.com/", mostrar: true }
+  // mostrar = botón "¿Eres el dueño?" (apagado: ya contrató). credito = "Web hecha por Jerson" en el pie.
+  vendedor: { nombre: "Jerson", whatsapp: "51906080756", plan: "$35.90 al mes", webUrl: "https://ecocabanaslevieux.roxanjer.com/", mostrar: false, credito: true }
 };

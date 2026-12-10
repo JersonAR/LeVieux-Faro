@@ -6,4 +6,4 @@ Web one-page estática hecha con HTML, CSS y JavaScript, sin compilación. Su co
 - **Logo:** `img/logo-levieux.webp`, recortado del logo original.
 - **Fotos:** reales del Instagram oficial @le_vieuxbar.
 - **Apartados:** el formulario arma el mensaje y abre WhatsApp; se confirma cuando el negocio responde.
-- **Publicación:** Cloudflare, en https://levieux.roxanjer.com
+- **Publicación:** Cloudflare, en https://ecocabanaslevieux.roxanjer.com
