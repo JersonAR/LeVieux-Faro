@@ -220,6 +220,7 @@
       malos[0].focus(); return;
     }
     cajaErr.hidden = true;
+    if (window.clarity) { clarity("set", "tipo_reserva", tipo()); clarity("event", "whatsapp_formulario"); clarity("event", "whatsapp_" + tipo()); }
     var abierto = abrirWA(mensaje());
     ok.textContent = abierto ? "Listo: se abrió WhatsApp con tu mensaje. Mándalo y espera nuestra respuesta." : "Modo prueba: mensaje armado, no se abrió WhatsApp.";
     ok.hidden = false;
@@ -244,6 +245,7 @@
   };
   $$("[data-preguntar]").forEach(function (a) {
     a.href = wa(C.whatsapp, preguntas[a.dataset.preguntar]); a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { if (window.clarity) clarity("event", "whatsapp_pregunta_" + a.dataset.preguntar); });
   });
 
   /* ================= Galerías (bar y restaurante): toca una foto para verla grande ================= */
